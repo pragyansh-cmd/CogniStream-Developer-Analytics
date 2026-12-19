@@ -1,0 +1,11 @@
+Developer_ID,Work_Date,Work_Duration,Break_Duration,Task_Count,Focus_Session,Distraction_Count,Workload_Level,Productivity_Score
+D001,2026-12-14,360,45,8,5,3,Medium,78
+D002,2026-12-14,420,60,10,6,5,High,82
+D003,2026-12-14,300,30,6,4,2,Low,72
+D004,2026-12-15,390,50,9,5,4,Medium,80
+D005,2026-12-15,450,70,11,7,6,High,85
+D001,2026-12-15,350,40,7,5,3,Medium,76
+D002,2026-12-16,400,55,9,6,4,High,83
+D003,2026-12-16,320,35,7,4,2,Low,74
+D004,2026-12-16,370,45,8,5,3,Medium,79
+D005,2026-12-17,430,65,10,6,5,High,84
