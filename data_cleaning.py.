@@ -1,0 +1,66 @@
+import pandas as pd
+from pathlib import Path
+
+
+def clean_developer_data(input_file, output_file):
+    # Load dataset
+    df = pd.read_csv(input_file)
+
+    print("Original dataset shape:", df.shape)
+
+    # Remove duplicate records
+    df = df.drop_duplicates()
+
+    # Convert date column
+    df["Work_Date"] = pd.to_datetime(
+        df["Work_Date"], errors="coerce"
+    )
+
+    # Convert numeric columns
+    numeric_columns = [
+        "Work_Duration",
+        "Break_Duration",
+        "Task_Count",
+        "Focus_Session",
+        "Distraction_Count",
+        "Productivity_Score"
+    ]
+
+    for column in numeric_columns:
+        df[column] = pd.to_numeric(
+            df[column], errors="coerce"
+        )
+
+    # Replace invalid productivity scores
+    df.loc[
+        (df["Productivity_Score"] < 0) |
+        (df["Productivity_Score"] > 100),
+        "Productivity_Score"
+    ] = pd.NA
+
+    # Fill missing numeric values with median
+    for column in numeric_columns:
+        median_value = df[column].median()
+        if pd.notna(median_value):
+            df[column] = df[column].fillna(median_value)
+
+    # Remove rows with missing essential information
+    df = df.dropna(subset=["Developer_ID", "Work_Date"])
+
+    # Save cleaned dataset
+    Path(output_file).parent.mkdir(
+        parents=True, exist_ok=True
+    )
+    df.to_csv(output_file, index=False)
+
+    print("Cleaned dataset shape:", df.shape)
+    print("Cleaned dataset saved:", output_file)
+
+    return df
+
+
+if __name__ == "__main__":
+    input_path = "data/raw/developer_activity_sample.csv"
+    output_path = "data/processed/developer_activity_cleaned.csv"
+
+    clean_developer_data(input_path, output_path)
